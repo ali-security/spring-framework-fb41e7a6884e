@@ -232,7 +232,7 @@ public class PathResourceResolver extends AbstractResourceResolver {
 					ServletRequestPathUtils.getCachedPath(request) instanceof PathContainer);
 
 			if (shouldDecodeRelativePath(location, usesPathPattern)) {
-				return UriUtils.decode(path, StandardCharsets.UTF_8);
+				return ResourceHandlerUtils.uriDecode(path, StandardCharsets.UTF_8);
 			}
 			else if (shouldEncodeRelativePath(location, usesPathPattern)) {
 				Charset charset = this.locationCharsets.getOrDefault(location, StandardCharsets.UTF_8);
